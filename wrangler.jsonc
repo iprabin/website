@@ -1,0 +1,6 @@
+{
+  "name": "website",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" },
+  "routes": [{ "pattern": "prabin.app", "custom_domain": true }]
+}
