@@ -1,0 +1,509 @@
+:root {
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 32px;
+  --s6: 48px;
+  --s8: 64px;
+  --s12: 96px;
+  --s16: 128px;
+  --bp: #1f4e9c;
+  --bg: #f5f6f7;
+  --fg: #0e0f11;
+  --muted: #5f656d;
+  --line: #dcdfe3;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c0d0f;
+    --fg: #f1f3f5;
+    --muted: #9aa0a8;
+    --line: #25282c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c0d0f;
+  --fg: #f1f3f5;
+  --muted: #9aa0a8;
+  --line: #25282c;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    400 1rem/1.6 "Inter",
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  cursor: default;
+  padding: 0 var(--s3);
+}
+.bpt body {
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+} /* blueprint toggle only */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+main,
+footer {
+  width: 100%;
+  max-width: 832px;
+  margin: 0 auto;
+}
+main {
+  flex: 1;
+  position: relative;
+}
+a {
+  color: inherit;
+}
+a:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.75em;
+  line-height: 1.4;
+  color: var(--muted);
+}
+footer .label {
+  font-size: 0.8em;
+}
+h1 {
+  font:
+    800 1em "Inter Tight",
+    "Inter",
+    system-ui,
+    sans-serif;
+  margin: 0;
+}
+em {
+  font-style: normal;
+  color: var(--muted);
+}
+
+.hero {
+  padding: clamp(var(--s8), 14vh, calc(var(--s16) + var(--s2))) 0 var(--s12);
+}
+h1 {
+  font-size: clamp(2.2rem, 20vw, 8rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+h1 em {
+  display: block;
+  transition:
+    opacity var(--swap, 350ms),
+    transform var(--swap, 350ms);
+}
+h1 em.out {
+  opacity: 0;
+  transform: translateY(0.18em);
+}
+
+section {
+  padding: 0 0 var(--s12);
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+hr {
+  position: relative;
+  border: 0;
+  height: 9px;
+  margin: -4px 0;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 1px
+    no-repeat;
+}
+body > hr {
+  width: 100%;
+  max-width: 832px;
+  margin: -4px auto;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s1) var(--s4);
+  align-items: baseline;
+  padding: var(--s4) 0;
+  text-decoration: none;
+  text-align: left;
+}
+.name {
+  font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.35em;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  transition: color 0.2s;
+}
+.row:hover .name,
+.row:focus-visible .name {
+  color: var(--muted);
+}
+.desc {
+  grid-column: 1;
+  color: var(--muted);
+}
+.meta {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  text-align: right;
+  display: grid;
+  gap: var(--s1);
+  align-self: center;
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+  .meta {
+    grid-column: 1;
+    grid-row: auto;
+    text-align: left;
+    display: flex;
+    gap: var(--s2);
+    margin-top: var(--s1);
+  }
+}
+
+footer {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.9375rem;
+  padding-top: var(--s4);
+  padding-bottom: var(--s6);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s4);
+  justify-content: space-between;
+}
+footer nav {
+  display: flex;
+  gap: var(--s3);
+}
+footer a {
+  text-decoration-color: var(--muted);
+  text-underline-offset: 4px;
+}
+footer a:hover {
+  color: var(--muted);
+}
+
+/* blueprint mode */
+.bp-ui {
+  position: fixed;
+  top: var(--s2);
+  right: var(--s2);
+  z-index: 100;
+  display: flex;
+  gap: var(--s1);
+}
+.bp-ui button {
+  --ink: #fff;
+  --g: 0.16;
+  font:
+    400 0.75rem/1.4 "JetBrains Mono",
+    ui-monospace,
+    monospace;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  --t: linear-gradient(var(--ink), var(--ink));
+  border: 0;
+  border-radius: 2px;
+  padding: var(--s1) var(--s2);
+  cursor: pointer;
+  outline: 1px dashed var(--ink);
+  outline-offset: -3px;
+  background-color: var(--bp);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, var(--g)) 0 1px,
+      transparent 1px 5px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, var(--g)) 0 1px,
+      transparent 1px 5px
+    ),
+    var(--t), var(--t), var(--t), var(--t), var(--t), var(--t), var(--t),
+    var(--t);
+  background-size:
+    auto,
+    auto,
+    5px 1px,
+    1px 5px,
+    5px 1px,
+    1px 5px,
+    5px 1px,
+    1px 5px,
+    5px 1px,
+    1px 5px;
+  background-position:
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    100% 0,
+    100% 0,
+    0 100%,
+    0 100%,
+    100% 100%,
+    100% 100%;
+  background-repeat:
+    repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat,
+    no-repeat, no-repeat, no-repeat;
+}
+.bp-ui button:hover {
+  --g: 0.3;
+}
+.bp-ui button:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+.bp-ui button[aria-pressed="true"] {
+  --ink: var(--bp);
+  background-color: #f4f7ff;
+  background-image:
+    var(--t), var(--t), var(--t), var(--t), var(--t), var(--t), var(--t),
+    var(--t);
+  background-size:
+    5px 1px,
+    1px 5px,
+    5px 1px,
+    1px 5px,
+    5px 1px,
+    1px 5px,
+    5px 1px,
+    1px 5px;
+  background-position:
+    0 0,
+    0 0,
+    100% 0,
+    100% 0,
+    0 100%,
+    0 100%,
+    100% 100%,
+    100% 100%;
+  background-repeat: no-repeat;
+}
+.bp-ui button[aria-pressed="true"]:focus-visible {
+  outline: 2px solid #fff;
+}
+.bp .bp-ui button {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+} /* own dashed frame is the outline */
+.bp .bp-ui button.drag {
+  cursor: grabbing;
+  outline-style: solid;
+}
+html:not(.bp) :is(#reset, #add, #menu, #spec, #rot, #tb),
+:is(#menu, #rot, #tb, #tf, #th)[hidden] {
+  display: none;
+}
+#menu {
+  position: fixed;
+  display: grid;
+  gap: var(--s1);
+}
+.bp #menu button {
+  cursor: pointer;
+}
+#rot,
+#tb {
+  position: fixed;
+  z-index: 100;
+  color: #fff;
+  background: rgba(31, 78, 156, 0.85);
+  border: 1px solid #fff;
+  font:
+    400 11px/1.6 "JetBrains Mono",
+    ui-monospace,
+    monospace;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+#rot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+}
+#tb {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--s1) var(--s2);
+  padding: var(--s1) var(--s2);
+  top: calc(var(--s2) + 2 * var(--s1) + 1.05rem + 8px);
+  right: var(--s2);
+  max-width: calc(100vw - 2 * var(--s2));
+  box-sizing: border-box;
+  cursor: grab;
+} /* docked under the top-right buttons, doesn't follow the element */
+#rot {
+  z-index: 101;
+}
+#tb.drag {
+  cursor: grabbing;
+}
+#tb label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#tb input {
+  accent-color: #fff;
+  width: 72px;
+}
+#tb input[type="color"] {
+  width: 24px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid #fff;
+  background: none;
+  cursor: pointer;
+}
+#tb b {
+  font-weight: 400;
+  min-width: 4.5ch;
+}
+.added {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+}
+hr.added {
+  width: 240px;
+}
+#spec {
+  position: fixed;
+  left: var(--s2);
+  bottom: var(--s2);
+  z-index: 100;
+  min-width: 12rem;
+  padding: var(--s1) var(--s2);
+  color: #fff;
+  border: 1px solid #fff;
+  background: rgba(31, 78, 156, 0.85);
+  font:
+    400 11px/1.6 "JetBrains Mono",
+    ui-monospace,
+    monospace;
+}
+#spec span {
+  color: rgba(255, 255, 255, 0.6);
+}
+html.bp:root {
+  --bg: var(--bp);
+  --fg: #fff;
+  --muted: rgba(255, 255, 255, 0.72);
+  --line: rgba(255, 255, 255, 0.4);
+  color-scheme: dark;
+}
+.bp body {
+  background-attachment: fixed;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.22) 0 1px,
+      transparent 1px 40px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.22) 0 1px,
+      transparent 1px 40px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.08) 0 1px,
+      transparent 1px 8px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.08) 0 1px,
+      transparent 1px 8px
+    );
+}
+.bp :is(h1, hr, .row, footer a, footer p, #spec, .added) {
+  outline: 1px dashed rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+.bp .sel {
+  outline-style: solid;
+  outline-color: #fff;
+}
+.bp .added[contenteditable] {
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+  touch-action: auto;
+  outline-style: solid;
+}
+.bp .added.drag {
+  position: absolute;
+}
+.bp .drag {
+  position: relative;
+  z-index: 10;
+  cursor: grabbing;
+  outline-style: solid;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.resetting [data-drag]:not(.drag, .added) {
+  transition: transform 700ms cubic-bezier(0.3, 1.35, 0.5, 1)
+    calc(var(--i, 0) * 50ms);
+  outline-color: #fff;
+}
+
+.added.gone {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prabin</title>
+    <meta
+      name="description"
+      content="Small, fast apps for iPhone, Android and Mac, built after hours."
+    />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <h1 data-drag="hero">I build<br /><em id="word">apps</em></h1>
+      </header>
+
+      <section aria-label="Projects">
+        <hr data-drag="rule-top" />
+        <ul>
+          <li>
+            <a
+              class="row"
+              data-drag="lucent"
+              href="https://lucent.prabin.app"
+              rel="noopener"
+            >
+              <span class="name">Lucent</span>
+              <span class="desc"
+                >A fast, quiet web browser for iPhone and Mac.</span
+              >
+              <span class="meta label"
+                ><span>iOS · macOS</span><span>In App Store review</span></span
+              ></a
+            >
+            <hr data-drag="rule-lucent" />
+          </li>
+          <li>
+            <a
+              class="row"
+              data-drag="huddle"
+              href="https://huddle.prabin.app"
+              rel="noopener"
+            >
+              <span class="name">Huddle Arcade</span>
+              <span class="desc"
+                >Party games for one phone, nearby phones, or online.</span
+              >
+              <span class="meta label"
+                ><span>iOS · Android</span><span>Building</span></span
+              ></a
+            >
+            <hr data-drag="rule-huddle" />
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <hr data-drag="rule-footer" />
+    <footer>
+      <nav aria-label="Contact">
+        <a href="https://github.com/iprabin" rel="noopener" data-drag="github"
+          >GitHub</a
+        >
+      </nav>
+      <p class="label" data-drag="copyright" style="margin: 0">© 2026 Prabin</p>
+    </footer>
+    <div class="bp-ui">
+      <button id="add" data-drag="add">+ add</button
+      ><button id="reset" data-drag="reset">reset</button
+      ><button id="bp" data-drag="toggle" aria-pressed="false">
+        blueprint
+      </button>
+      <div id="menu" hidden>
+        <button data-t="text">text</button><button data-t="line">line</button>
+      </div>
+      <div id="rot" hidden aria-label="rotate">↻</div>
+      <div id="tb" data-drag="tools" hidden>
+        <input type="color" data-j="4" aria-label="color" /><label
+          >size <input type="range" data-j="3" min="10" max="500" step="5" /><b
+            data-j="3"
+          ></b></label
+        ><label id="tf"
+          >font <input type="range" data-j="5" min="8" max="200" /><b
+            data-j="5"
+          ></b>
+          weight
+          <input type="range" data-j="6" min="100" max="900" step="100" /><b
+            data-j="6"
+          ></b></label
+        ><span id="th" hidden></span>
+      </div>
+    </div>
+    <div id="spec" data-drag="spec">drag anything</div>
+    <script src="script.js"></script>
+  </body>
+</html>
