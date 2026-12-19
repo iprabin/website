@@ -8,6 +8,27 @@
   --s12: 96px;
   --s16: 128px;
   --bp: #1f4e9c;
+  --grid:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.22) 0 1px,
+      transparent 1px 40px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.22) 0 1px,
+      transparent 1px 40px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.08) 0 1px,
+      transparent 1px 8px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.08) 0 1px,
+      transparent 1px 8px
+    );
   --bg: #f5f6f7;
   --fg: #0e0f11;
   --muted: #5f656d;
@@ -91,36 +112,51 @@ a:focus-visible {
 footer .label {
   font-size: 0.8em;
 }
-h1 {
-  font:
-    800 1em "Inter Tight",
-    "Inter",
-    system-ui,
-    sans-serif;
-  margin: 0;
-}
-em {
-  font-style: normal;
-  color: var(--muted);
-}
 
 .hero {
-  padding: clamp(var(--s8), 14vh, calc(var(--s16) + var(--s2))) 0 var(--s12);
+  padding: clamp(var(--s8), 14vh, calc(var(--s16) + var(--s2))) 0 var(--s8);
+}
+.title {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.title > div {
+  grid-column: span 1;
+  padding: var(--s2) var(--s3);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.title .name-cell {
+  grid-column: span 3;
+}
+.title .wide {
+  grid-column: span 2;
+}
+.title .notes {
+  grid-column: 1 / -1;
+}
+.title dt {
+  margin: 0 0 var(--s1);
+  letter-spacing: 0.06em;
+}
+.title dd {
+  margin: 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.title .notes dd {
+  max-width: 34em;
+  line-height: 1.5;
 }
 h1 {
-  font-size: clamp(2.2rem, 20vw, 8rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-}
-h1 em {
-  display: block;
-  transition:
-    opacity var(--swap, 350ms),
-    transform var(--swap, 350ms);
-}
-h1 em.out {
-  opacity: 0;
-  transform: translateY(0.18em);
+  font: 800 clamp(2.5rem, 9vw, 5rem) / 1.02 "Inter Tight", "Inter", system-ui,
+    sans-serif;
+  letter-spacing: -0.04em;
+  margin: 0;
 }
 
 section {
@@ -179,6 +215,19 @@ body > hr {
 }
 
 @media (max-width: 640px) {
+  .title {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .title > div {
+    padding: var(--s2);
+  }
+  .title .name-cell,
+  .title .sheet {
+    grid-column: 1 / -1;
+  }
+  .title .wide {
+    grid-column: span 1;
+  }
   .row {
     grid-template-columns: 1fr;
   }
@@ -326,7 +375,7 @@ footer a:hover {
   outline-style: solid;
 }
 html:not(.bp) :is(#reset, #add, #menu, #spec, #rot, #tb),
-:is(#menu, #rot, #tb, #tf, #th)[hidden] {
+:is(#menu, #rot, #tb, #tf)[hidden] {
   display: none;
 }
 #menu {
@@ -436,29 +485,27 @@ html.bp:root {
 }
 .bp body {
   background-attachment: fixed;
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 0.22) 0 1px,
-      transparent 1px 40px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.22) 0 1px,
-      transparent 1px 40px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 0.08) 0 1px,
-      transparent 1px 8px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.08) 0 1px,
-      transparent 1px 8px
-    );
+  background-image: var(--grid);
 }
-.bp :is(h1, hr, .row, footer a, footer p, #spec, .added) {
+html:not(.bp) .title .name-cell {
+  background-color: var(--bp);
+  background-image: var(--grid);
+  color: #fff;
+}
+html:not(.bp) .title .name-cell .label {
+  color: rgba(255, 255, 255, 0.7);
+}
+html:not(.bp) .title .name-cell :is(dt, h1) {
+  outline: 1px dashed rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+.bpt .title .name-cell,
+.bpt .title .name-cell :is(dt, h1) {
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.bp :is(h1, .title :is(dt, dd), hr, .row, footer a, footer p, #spec, .added) {
   outline: 1px dashed rgba(255, 255, 255, 0.5);
   outline-offset: 2px;
   cursor: grab;

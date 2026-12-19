@@ -111,7 +111,6 @@ const setBlueprintMode = (on) => {
   byId("bp").setAttribute("aria-pressed", on);
   byId("menu").hidden = true;
   if (!on) select(null);
-  setHero();
 };
 byId("bp").onclick = () => setBlueprintMode(!isBlueprint());
 
@@ -262,11 +261,6 @@ byId("reset").onclick = () => {
     el.classList.add("gone");
     setTimeout(() => el.remove(), 300);
   });
-  Object.assign(heroTiming, HERO_DEFAULTS);
-  try {
-    localStorage.removeItem("hero");
-  } catch {}
-  setHero();
   place();
   save();
   if (lastShown?.classList.contains("added")) select(null);
@@ -355,13 +349,6 @@ function place() {
   };
 
   byId("tf").hidden = isLine;
-  byId("th").hidden = selected.dataset.drag != "hero";
-  byId("th")
-    .querySelectorAll("[data-h]")
-    .forEach((n) => {
-      if (n.localName == "b") n.textContent = heroTiming[n.dataset.h] + "ms";
-      else n.value = heroTiming[n.dataset.h];
-    });
   toolbar.querySelectorAll("[data-j]").forEach((n) => {
     if (n.localName == "b") {
       const unit = n.dataset.j == SCALE ? "%" : n.dataset.j == FONT ? "px" : "";
@@ -376,15 +363,12 @@ function place() {
 
 byId("tb").oninput = (e) => {
   const input = e.target;
-  if (input.dataset.h) return setHeroValue(input.dataset.h, +input.value);
   setField(+input.dataset.j, input.type == "color" ? input.value : +input.value);
 };
 
 // double-click a value to reset it
 byId("tb").ondblclick = (e) => {
   const isValue = e.target.localName == "b";
-  const heroKey = isValue && e.target.dataset.h;
-  if (heroKey) return setHeroValue(heroKey, HERO_DEFAULTS[heroKey]);
   const fieldIndex = isValue && e.target.dataset.j;
   if (fieldIndex) setField(+fieldIndex, DEFAULT_POS[fieldIndex]);
 };
@@ -541,71 +525,3 @@ document.addEventListener("click", (e) => {
   );
 });
 
-// ---- Hero word cycle ----
-// --cycle ms between words, --swap ms transition (both editable in the toolbar)
-const HERO_RANGES = { cycle: [300, 10000, 100], swap: [0, 3000, 50] }; // [min, max, step]
-const HERO_DEFAULTS = { cycle: 2000, swap: 350 };
-const heroTiming = { ...HERO_DEFAULTS };
-const clampHero = (key, value) =>
-  Math.min(HERO_RANGES[key][1], Math.max(HERO_RANGES[key][0], Math.round(value)));
-
-try {
-  const savedHero = JSON.parse(localStorage.getItem("hero"));
-  for (const key in HERO_RANGES) {
-    if (Number.isFinite(savedHero[key])) heroTiming[key] = clampHero(key, savedHero[key]);
-  }
-} catch {}
-
-const words = ["apps", "browsers", "tiny tools", "games", "things"];
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let wordIndex = 0;
-let cycleTimer;
-let previewTimer;
-
-const showNextWord = () => {
-  const els = document.querySelectorAll("h1 em");
-  els.forEach((el) => el.classList.add("out"));
-  setTimeout(() => {
-    wordIndex++;
-    els.forEach((el) => {
-      el.textContent = words[wordIndex % words.length];
-      el.classList.remove("out");
-    });
-  }, heroTiming.swap);
-};
-
-// the one place the cycle starts/stops: holds still in blueprint mode; an edit there previews one change (debounced)
-const setHero = (edit) => {
-  root.style.setProperty("--swap", heroTiming.swap + "ms");
-  clearInterval(cycleTimer);
-  clearTimeout(previewTimer);
-  if (reducedMotion) return;
-  if (!isBlueprint()) cycleTimer = setInterval(showNextWord, heroTiming.cycle);
-  else if (edit) previewTimer = setTimeout(showNextWord, 400);
-};
-setHero();
-
-const setHeroValue = (key, value) => {
-  heroTiming[key] = clampHero(key, value);
-  try {
-    localStorage.setItem("hero", JSON.stringify(heroTiming));
-  } catch {}
-  setHero(true);
-  place();
-};
-
-// toolbar sliders for the hero timings
-for (const key in HERO_RANGES) {
-  const [min, max, step] = HERO_RANGES[key];
-  const label = document.createElement("label");
-  const slider = Object.assign(document.createElement("input"), {
-    type: "range",
-    min,
-    max,
-    step,
-  });
-  const valueEl = document.createElement("b");
-  slider.dataset.h = valueEl.dataset.h = key;
-  label.append(key + " ", slider, valueEl);
-  byId("th").append(label);
-}
